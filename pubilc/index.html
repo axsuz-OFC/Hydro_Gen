@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HydroGen AI — Multi-Model</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div class="loader-screen" id="loaderScreen">
+    <div class="neon-loader">
+      <svg viewBox="0 0 100 100" class="hex-svg">
+        <polygon points="50 5, 95 27.5, 95 72.5, 50 95, 5 72.5, 5 27.5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="10 5"/>
+        <circle cx="50" cy="50" r="30" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="5 15"/>
+        <path d="M50 40 Q55 45 50 50 Q45 45 50 40 Z M60 50 Q55 55 50 50 Q55 45 60 50 Z M50 60 Q45 55 50 50 Q55 55 50 60 Z M40 50 Q45 45 50 50 Q45 55 40 50 Z" fill="var(--accent)"/>
+      </svg>
+    </div>
+    <h2 class="loader-text">INITIALIZING...</h2>
+  </div>
+
+  <div class="app-container" id="appContainer">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo-area">
+        <h2>HYDROGEN</h2>
+      </div>
+      
+      <div class="status-pill">
+        <span class="pulse-dot"></span> System Online
+      </div>
+
+      <!-- AI Model Select (වෙනම පිටුවකට යනවා) -->
+      <div class="sidebar-section">
+        <label>Current AI Model:</label>
+        <a href="login.html" class="ai-selector-btn">
+          <span id="currentAILabel">DeepSeek</span> <span style="font-size:12px;">▼</span>
+        </a>
+      </div>
+
+      <div class="sidebar-section">
+        <label>System Prompt:</label>
+        <textarea id="systemPromptInput" class="custom-textarea" rows="2" placeholder="You are HydroGen..."></textarea>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <nav class="side-nav">
+        <button class="nav-btn primary-btn" id="newChatBtn">+ New Chat</button>
+        <button class="nav-btn" id="fullscreenBtn">Full Screen</button>
+        <button class="nav-btn" id="exportBtn">Export Chat</button>
+        <button class="nav-btn" id="toggleThemeBtn">Toggle Theme</button>
+        
+        <!-- Total Users Button (වෙනම පිටුවකට යනවා) -->
+        <a href="map.html" class="nav-btn" id="totalUsersBtn" style="color: var(--accent); text-decoration: none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Total Users
+        </a>
+
+        <button class="nav-btn danger-btn" id="clearBtn">Clear Chat</button>
+      </nav>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-area">
+      <header class="chat-header">
+        <button id="menuBtn" class="menu-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 24px; height: 24px;"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div>
+          <h1>Next-Gen AI Generation</h1>
+          <p>Create, Innovate, and Automate.</p>
+        </div>
+        
+        <!-- Settings Button (වෙනම පිටුවකට යනවා) -->
+        <a href="settings.html" id="settingsBtn" class="settings-btn" style="margin-left: auto; text-decoration: none; color: var(--fg);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 24px; height: 24px;"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </a>
+      </header>
+
+      <div class="chat-messages" id="chatBox"></div>
+
+      <div class="chat-input-wrapper">
+        <div class="chat-input-area">
+          <button id="micBtn" class="icon-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+          </button>
+          <textarea id="userInput" placeholder="Send a message..." rows="1"></textarea>
+          <button id="sendBtn" class="send-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+          <button id="stopBtn" class="stop-btn" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12"></rect></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Custom Confirm Dialog -->
+  <div id="customConfirm" class="custom-confirm-overlay" style="display: none;">
+    <div class="custom-confirm-box">
+      <p id="confirmMessage">Are you sure?</p>
+      <div class="confirm-btns">
+        <button class="btn-cancel" onclick="closeConfirm()">Cancel</button>
+        <button class="btn-ok" id="confirmOkBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="script.js"></script>
+</body>
+  </html>
