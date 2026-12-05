@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Total Users — HydroGen AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .map-page-body { display: flex; flex-direction: column; height: 100dvh; background: var(--bg); padding: 20px; }
+    .map-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .map-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; }
+    .back-btn { color: var(--muted); text-decoration: none; font-size: 24px; }
+    .back-btn:hover { color: var(--accent); }
+    #sriLankaMap { flex: 1; width: 100%; border-radius: 12px; border: 1px solid var(--border); background: #000; }
+    .total-users-bar { display: flex; justify-content: space-between; align-items: center; background: rgba(255, 42, 117, 0.1); padding: 15px 20px; border-radius: 8px; border: 1px solid var(--accent); margin-top: 20px; }
+    .total-users-bar span:first-child { font-weight: bold; letter-spacing: 1px; color: var(--accent); }
+    .total-users-bar span:last-child { font-size: 24px; font-weight: 900; color: var(--fg); text-shadow: 0 0 10px var(--accent-glow); }
+    .custom-map-marker { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .custom-map-marker .count { color: var(--accent); font-weight: 900; font-size: 14px; text-shadow: 0 0 8px var(--accent); margin-bottom: 2px; }
+    .custom-map-marker .dot { width: 10px; height: 10px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); }
+  </style>
+</head>
+<body class="map-page-body">
+
+  <div class="map-header">
+    <h2>Sri Lanka Users</h2>
+    <a href="index.html" class="back-btn">&times;</a>
+  </div>
+
+  <div id="sriLankaMap"></div>
+  
+  <div class="total-users-bar">
+    <span>TOTAL USERS:</span>
+    <span id="totalUserCount">Loading...</span>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // Map Logic
+    const myMap = L.map('sriLankaMap', { zoomControl: false }).setView([7.8731, 80.7718], 7.5);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png').addTo(myMap);
+
+    const districts = [
+      { name: "Colombo", lat: 6.9271, lng: 79.8612, users: Math.floor(Math.random() * 500) + 1200 },
+      { name: "Kandy", lat: 7.2906, lng: 80.6337, users: Math.floor(Math.random() * 300) + 800 },
+      { name: "Galle", lat: 6.0535, lng: 80.2210, users: Math.floor(Math.random() * 200) + 600 },
+      { name: "Jaffna", lat: 9.6615, lng: 80.0255, users: Math.floor(Math.random() * 150) + 400 },
+      { name: "Anuradhapura", lat: 8.3114, lng: 80.4037, users: Math.floor(Math.random() * 100) + 300 },
+      { name: "Batticaloa", lat: 7.7170, lng: 81.7000, users: Math.floor(Math.random() * 100) + 200 },
+      { name: "Trincomalee", lat: 8.5874, lng: 81.2152, users: Math.floor(Math.random() * 80) + 150 },
+      { name: "Kurunegala", lat: 7.4863, lng: 80.3623, users: Math.floor(Math.random() * 200) + 500 },
+      { name: "Ratnapura", lat: 6.6828, lng: 80.3992, users: Math.floor(Math.random() * 100) + 300 }
+    ];
+
+    let totalUsers = 0;
+    districts.forEach(dist => {
+      totalUsers += dist.users;
+      const customIcon = L.divIcon({
+        className: 'custom-map-marker',
+        html: `<div class="count">${dist.users}</div><div class="dot"></div>`,
+        iconSize: [30, 30]
+      });
+      L.marker([dist.lat, dist.lng], { icon: customIcon }).addTo(myMap)
+        .bindTooltip(`${dist.name}: ${dist.users} users`, {direction: 'top'});
+    });
+
+    document.getElementById('totalUserCount').innerText = totalUsers.toLocaleString() + " Users";
+  </script>
+</body>
+</html>
