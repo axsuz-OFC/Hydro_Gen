@@ -5,7 +5,10 @@ const fetch = require('node-fetch');
 
 const app = express();
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public'))); // Frontend files public folder එකේ තියෙන්න ඕනේ
+
+// 🌟 මෙතන තමයි වෙනස: ෆයිල්ස් හොයාගන්න තැන් දෙකක් දුන්නා
+app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname))); 
 
 // 🌟 API Proxy Endpoint
 app.post('/api/chat', async (req, res) => {
@@ -88,7 +91,7 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
-// Frontend එකට යන්න දෙනවා
+// 🌟 Frontend එකට යන්න දෙනවා (404 එරර් එක නවත්තන්න)
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
