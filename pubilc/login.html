@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Select AI — HydroGen AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page-body">
+
+  <div class="auth-container">
+    <div class="auth-box">
+      <div class="auth-header">
+        <h1>HYDROGEN</h1>
+        <p>Select your AI Model to start</p>
+      </div>
+
+      <!-- 🌟 AI Selector Grid -->
+      <div class="ai-selector-grid">
+        
+        <!-- DeepSeek (Blue Dolphin) -->
+        <div class="ai-card" onclick="selectAI('deepseek')">
+          <div class="ai-icon">
+            <svg viewBox="0 0 24 24" fill="#4D6BFE" stroke="none" style="width: 40px; height: 40px;">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm4 0h-2v-6h2v6z"/>
+            </svg>
+          </div>
+          <h3>DeepSeek</h3>
+          <p>Fast & Smart</p>
+        </div>
+
+        <!-- Gemini (Sparkle) -->
+        <div class="ai-card" onclick="selectAI('gemini')">
+          <div class="ai-icon">
+            <svg viewBox="0 0 24 24" fill="#4285F4" stroke="none" style="width: 40px; height: 40px;">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14h-2v-4H6v-2h4V7h2v4h4v2h-4v4z"/>
+            </svg>
+          </div>
+          <h3>Google Gemini</h3>
+          <p>Creative & Powerful</p>
+        </div>
+
+        <!-- ChatGPT (Green) -->
+        <div class="ai-card" onclick="selectAI('chatgpt')">
+          <div class="ai-icon">
+            <svg viewBox="0 0 24 24" fill="#10A37F" stroke="none" style="width: 40px; height: 40px;">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm4 0h-2v-6h2v6z"/>
+            </svg>
+          </div>
+          <h3>ChatGPT</h3>
+          <p>OpenAI GPT-3.5</p>
+        </div>
+
+        <!-- Groq (Lightning) -->
+        <div class="ai-card" onclick="selectAI('groq')">
+          <div class="ai-icon">
+            <svg viewBox="0 0 24 24" fill="#F59E0B" stroke="none" style="width: 40px; height: 40px;">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <h3>Groq (Llama 3)</h3>
+          <p>Ultra Fast</p>
+        </div>
+
+        <!-- OpenRouter (Link) -->
+        <div class="ai-card" onclick="selectAI('openrouter')">
+          <div class="ai-icon">
+            <svg viewBox="0 0 24 24" fill="#8B5CF6" stroke="none" style="width: 40px; height: 40px;">
+              <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/>
+            </svg>
+          </div>
+          <h3>OpenRouter</h3>
+          <p>Multiple Models</p>
+        </div>
+
+        <!-- Mistral (Wind) -->
+        <div class="ai-card" onclick="selectAI('mistral')">
+          <div class="ai-icon">
+            <svg viewBox="0 0 24 24" fill="#FF7000" stroke="none" style="width: 40px; height: 40px;">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+            </svg>
+          </div>
+          <h3>Mistral AI</h3>
+          <p>Efficient</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>
